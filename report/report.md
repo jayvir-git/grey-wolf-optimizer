@@ -119,9 +119,9 @@ These functions test different algorithm capabilities: unimodal functions test c
 
 The GWO algorithm is implemented in Python 3.x using NumPy for numerical computations. The implementation consists of:
 
-- **`GreyWolfOptimizer` class**: Main algorithm implementation with methods for initialization, position updates, and optimization.
-- **Benchmark functions module**: Standard test functions with configurable dimensions and bounds.
-- **Utility functions**: Plotting, result saving, and statistical analysis tools.
+- **`gwo.py`**: Main algorithm implementation with the `GreyWolfOptimizer` class, including methods for initialization, position updates, and optimization.
+- **`benchmarks.py`**: Standard test functions with configurable dimensions and bounds.
+- **`experiment.py`**: Experiment runner with plotting, result saving, and statistical analysis functions.
 
 Key implementation details:
 - Population initialization: Wolves are randomly initialized within specified bounds
@@ -241,14 +241,14 @@ The code and experimental framework are designed to be easily extensible for the
 ## Appendix: Code Availability
 
 All code is implemented in Python 3.x and is available in the project repository. Key files:
-- `src/gwo.py`: Core GWO implementation
-- `src/benchmark_functions.py`: Benchmark function definitions
-- `experiments/run_benchmarks.py`: Main experiment script
-- `experiments/gwo_experiments.ipynb`: Interactive Jupyter notebook
+- `gwo.py`: Core GWO implementation
+- `benchmarks.py`: Benchmark function definitions
+- `experiment.py`: Experiment runner with plotting and statistics
+- `run.py`: Command-line entry point
 
 To reproduce results:
 ```bash
-python experiments/run_benchmarks.py --runs 30 --wolves 30 --iterations 500
+python run.py --runs 30 --wolves 30 --iterations 500
 ```
 
 ---

@@ -1,41 +1,36 @@
 # Grey Wolf Optimizer (GWO) - Implementation and Evaluation
 
-A complete Python implementation and experimental evaluation of the Grey Wolf Optimizer algorithm for a graduate-level AI optimization course.
+A Python implementation and experimental evaluation of the Grey Wolf Optimizer algorithm for a graduate-level AI optimization course.
 
 ## Project Overview
 
-This project implements the Grey Wolf Optimizer (GWO), a nature-inspired metaheuristic optimization algorithm based on the social hierarchy and hunting behavior of grey wolves. The implementation follows the original paper by Mirjalili et al. (2014) and includes:
+This project implements the **Grey Wolf Optimizer (GWO)**, a nature-inspired metaheuristic optimization algorithm based on the social hierarchy and hunting behavior of grey wolves. The algorithm uses alpha, beta, and delta wolves (the three best solutions) to guide the search through the solution space.
 
+The project includes:
 - Complete GWO algorithm implementation
 - Five standard benchmark functions (Sphere, Rosenbrock, Rastrigin, Ackley, Griewank)
-- Comprehensive experimental framework
+- Experimental framework for running multiple independent runs
 - Statistical analysis and visualization tools
-- Detailed project report (≤8 pages)
+- Detailed project report
 
 ## Project Structure
 
 ```
 ai-project/
-├── README.md                          # This file
-├── requirements.txt                   # Python dependencies
-├── Grey Wolf Optimizer.pdf           # Original GWO paper (reference)
+├── README.md                    # This file
+├── requirements.txt             # Python dependencies
 │
-├── src/                              # Source code
-│   ├── __init__.py
-│   ├── gwo.py                        # Core GWO implementation
-│   ├── benchmark_functions.py        # Benchmark function definitions
-│   └── utils.py                      # Utility functions (plotting, saving)
+├── gwo.py                       # Grey Wolf Optimizer implementation
+├── benchmarks.py                # Benchmark function definitions
+├── experiment.py                # Experiment runner and plotting functions
+├── run.py                       # Command-line entry point
 │
-├── experiments/                       # Experiment scripts
-│   ├── run_benchmarks.py             # Main experiment script (CLI)
-│   └── gwo_experiments.ipynb         # Interactive Jupyter notebook
+├── results/                     # Results directory
+│   ├── raw/                     # CSV files with raw results
+│   └── figures/                 # Generated plots (convergence, boxplots)
 │
-├── results/                          # Results directory
-│   ├── raw/                          # CSV files with raw results
-│   └── figures/                      # Generated plots (convergence, boxplots)
-│
-└── report/                           # Project report
-    └── report.md                     # Main report (Markdown format)
+└── report/                       # Project report
+    └── report.md                # Main report (Markdown format)
 ```
 
 ## Installation
@@ -47,9 +42,7 @@ ai-project/
 
 ### Setup
 
-1. Clone or download this repository.
-
-2. Install required dependencies:
+1. Install required dependencies:
 ```bash
 pip install -r requirements.txt
 ```
@@ -58,7 +51,6 @@ This will install:
 - `numpy` - Numerical computations
 - `pandas` - Data handling
 - `matplotlib` - Plotting and visualization
-- `jupyter` - For running the notebook (optional)
 
 ## Usage
 
@@ -68,19 +60,19 @@ The main experiment script can be run from the command line:
 
 ```bash
 # Run all benchmark functions with default settings (30 runs, 30 wolves, 500 iterations)
-python experiments/run_benchmarks.py
+python run.py
 
 # Run specific functions
-python experiments/run_benchmarks.py --functions sphere rastrigin ackley
+python run.py --functions sphere rastrigin ackley
 
 # Customize parameters
-python experiments/run_benchmarks.py --runs 50 --wolves 40 --iterations 1000
+python run.py --runs 50 --wolves 40 --iterations 1000
 
 # Set custom dimension
-python experiments/run_benchmarks.py --dim 20
+python run.py --dim 20
 
 # Set random seed for reproducibility
-python experiments/run_benchmarks.py --seed 123
+python run.py --seed 123
 ```
 
 **Command-line options:**
@@ -91,31 +83,14 @@ python experiments/run_benchmarks.py --seed 123
 - `--dim`: Dimension of search space. Default: function-specific (usually 30)
 - `--seed`: Base random seed. Default: 42
 
-### Using the Jupyter Notebook
-
-For interactive exploration and visualization:
-
-```bash
-# Start Jupyter notebook
-jupyter notebook
-
-# Then open: experiments/gwo_experiments.ipynb
-```
-
-The notebook includes:
-- Example runs on different benchmark functions
-- Convergence visualization
-- Statistical analysis across multiple runs
-- Comparison plots across functions
-
 ### Programmatic Usage
 
 You can also use the GWO implementation directly in your Python code:
 
 ```python
 import numpy as np
-from src.gwo import GreyWolfOptimizer
-from src.benchmark_functions import sphere, get_function_info
+from gwo import GreyWolfOptimizer
+from benchmarks import sphere
 
 # Define objective function
 def my_objective(x):
@@ -164,51 +139,12 @@ The project report is located in `report/report.md`. It includes:
 - Discussion and conclusions
 - References
 
-To convert the Markdown report to PDF, you have several options:
+To convert the Markdown report to PDF, you can use:
 
-### Option 1: Using Pandoc (if installed)
-
-If you have Pandoc installed:
-```bash
-pandoc report/report.md -o report/report.pdf --pdf-engine=pdflatex
-```
-
-**Installing Pandoc:**
-- **Windows**: Download from [pandoc.org/installing.html](https://pandoc.org/installing.html) or use Chocolatey: `choco install pandoc`
-- **Mac**: `brew install pandoc`
-- **Linux**: `sudo apt-get install pandoc` (Ubuntu/Debian) or `sudo yum install pandoc` (RHEL/CentOS)
-
-### Option 2: Using Python (markdown + reportlab) - Simple
-
-Install dependencies (no system libraries required):
-```bash
-pip install markdown reportlab
-```
-
-Then run:
-```bash
-python scripts/convert_report_to_pdf_simple.py
-```
-
-**Note**: This creates a basic PDF. For better formatting, use Option 1 (VS Code) or Option 3 (Online tools).
-
-### Option 3: Using Online Tools
-
-Upload `report/report.md` to online converters:
-- [Markdown to PDF](https://www.markdowntopdf.com/)
-- [Dillinger](https://dillinger.io/) (export as PDF)
-- [CloudConvert](https://cloudconvert.com/md-to-pdf)
-
-### Option 4: Using VS Code
-
-1. Install the "Markdown PDF" extension in VS Code
-2. Open `report/report.md`
-3. Right-click → "Markdown PDF: Export (pdf)"
-
-### Option 5: Using Browser Print
-
-1. Open `report/report.md` in a Markdown viewer (VS Code, GitHub, etc.)
-2. Use browser print (Ctrl+P) and "Save as PDF"
+- **Pandoc**: `pandoc report/report.md -o report/report.pdf --pdf-engine=pdflatex`
+- **VS Code**: Install "Markdown PDF" extension and export
+- **Online tools**: Upload to markdowntopdf.com or similar services
+- **Browser**: Open in a Markdown viewer and print to PDF
 
 The report is designed to fit within 8 pages when rendered as PDF, including figures and tables.
 
@@ -221,7 +157,7 @@ The Grey Wolf Optimizer simulates the social hierarchy and hunting behavior of g
 3. **Hunting**: Positions updated based on alpha, beta, and delta positions
 4. **Attacking**: Parameter `a` decreases linearly from 2 to 0, balancing exploration and exploitation
 
-For detailed mathematical formulations, see the original paper (`Grey Wolf Optimizer.pdf`) or the project report.
+For detailed mathematical formulations, see the original paper or the project report.
 
 ## Benchmark Functions
 
@@ -253,12 +189,3 @@ Grey wolf optimizer. Advances in Engineering Software, 69, 46-61.
 ## License
 
 This project is created for educational purposes as part of a graduate-level AI course.
-
-## Contact
-
-For questions or issues, please refer to the project report or the original GWO paper.
-
----
-
-**Note**: This is a complete, self-contained project suitable for submission to a graduate-level AI optimization course. All code is properly commented and follows Python best practices.
-
